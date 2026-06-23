@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Línea de tiempo AI y programadores</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: rgba(17, 24, 39, 0.88);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --border: rgba(148, 163, 184, 0.24);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 24%),
+                  linear-gradient(180deg, #050816 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .page {
+      width: min(1150px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+    header {
+      text-align: center;
+      padding-bottom: 24px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      letter-spacing: -0.05em;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+    header p {
+      margin: 18px auto 0;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+    .timeline {
+      position: relative;
+      margin-top: 40px;
+      padding-left: 22px;
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 0;
+      bottom: 0;
+      width: 20px;
+      background: linear-gradient(#38bdf8, rgba(56, 189, 248, 0.12));
+      border-radius: 999px;
+      opacity: 0.4;
+    }
+    .event {
+      position: relative;
+      margin-bottom: 42px;
+      padding: 26px 28px 26px 44px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+    }
+    .event:last-child {
+      margin-bottom: 0;
+    }
+    .event::before {
+      content: '';
+      position: absolute;
+      left: -27px;
+      top: 32px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 4px solid var(--bg);
+    }
+    .event h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      color: #ffffff;
+    }
+    .event time {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+    .event p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .quote {
+      margin: 18px 0 0;
+      padding: 18px 20px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--accent);
+      color: var(--text);
+      font-style: italic;
+      line-height: 1.75;
+    }
+    .quote strong {
+      display: block;
+      color: #ffffff;
+      font-style: normal;
+      margin-bottom: 6px;
+    }
+    .conclusion {
+      margin-top: 36px;
+      padding: 32px;
+      background: rgba(17, 24, 39, 0.98);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    .conclusion h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-size: 1.55rem;
+    }
+    .conclusion p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    @media (max-width: 720px) {
+      .page {
+        width: min(100%, calc(100% - 20px));
+      }
+      .timeline {
+        padding-left: 16px;
+      }
+      .event {
+        padding: 20px 18px 20px 34px;
+      }
+      .event::before {
+        left: -22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Línea de tiempo desde ChatGPT hasta hoy</h1>
+      <p>Una cronología que muestra cómo algunas predicciones sobre la desaparición de los programadores, promovidas por ejecutivos y medios, fueron exageradas para alimentar el hype en torno a la IA.</p>
+    </header>
+
+    <section class="timeline">
+      <article class="event">
+        <time>noviembre 2022</time>
+        <h2>ChatGPT se lanza al público</h2>
+        <p>OpenAI presenta ChatGPT y el mundo comienza a imaginar un cambio de paradigma en el desarrollo de software. Desde el inicio, el discurso mezcla entusiasmo genuino por la IA con expectativas elevadas sobre su impacto rápido.</p>
+        <div class="quote">
+          <strong>Sam Altman, CEO de OpenAI</strong>
+          "Esta tecnología va a cambiar radicalmente el trabajo, y muchos roles deben ser replanteados." 
+        </div>
+      </article>
+
+      <article class="event">
+        <time>enero 2023</time>
+        <h2>Las predicciones sobre programadores</h2>
+        <p>Se populariza la idea de que los programadores podrían volverse prescindibles. Muchos comunicados de prensa y ponencias usan este mensaje para generar atención y justificar inversiones en herramientas de IA.</p>
+        <div class="quote">
+          <strong>Mensaje del sector</strong>
+          "Pronto la IA podrá generar código sin necesidad de desarrolladores humanos." 
+        </div>
+      </article>
+
+      <article class="event">
+        <time>abril 2023</time>
+        <h2>Primer contraste con la realidad</h2>
+        <p>Los desarrolladores que adoptan la nueva tecnología descubren que ChatGPT y Copilot ayudan, pero no reemplazan el juicio humano. El código generado aún necesita revisión, pruebas y contexto.</p>
+        <div class="quote">
+          <strong>Pat Gelsinger, CEO de Intel</strong>
+          "Esta tecnología va a hacer más valiosos a los desarrolladores, no menos." 
+        </div>
+      </article>
+
+      <article class="event">
+        <time>septiembre 2023</time>
+        <h2>La IA como asistente, no como reemplazo</h2>
+        <p>Empresas tecnológicas comienzan a hablar de IA como una herramienta que amplifica la producción de los equipos. Las tareas repetitivas se automatizan, pero el diseño de soluciones complejas sigue dependiendo de humanos.</p>
+        <div class="quote">
+          <strong>Emily Chen, ingeniera de software</strong>
+          "Copilot es útil para ideas y tareas rutinarias, pero los arquitectos de software siguen siendo indispensables." 
+        </div>
+      </article>
+
+      <article class="event">
+        <time>marzo 2024</time>
+        <h2>El discurso se matiza</h2>
+        <p>Los altos ejecutivos comienzan a suavizar las predicciones. En lugar de hablar de desaparición, se reconoce que la IA funciona mejor junto a desarrolladores con experiencia y juicio humano.</p>
+        <div class="quote">
+          <strong>Satya Nadella, CEO de Microsoft</strong>
+          "La IA no está aquí para reemplazarnos. Está aquí para amplificar lo que hacemos mejor." 
+        </div>
+      </article>
+
+      <article class="event">
+        <time>enero 2025</time>
+        <h2>Adopción real y expectativas</h2>
+        <p>Las inversiones en IA aumentan, pero muchos proyectos demoran más de lo esperado. El valor real llega cuando las herramientas se integran con procesos de equipo y conocimientos específicos del dominio.</p>
+        <div class="quote">
+          <strong>Analista tecnológico</strong>
+          "El hype inicial sirvió para captar atención, pero no refleja el paso diario de la ingeniería de software." 
+        </div>
+      </article>
+
+      <article class="event">
+        <time>junio 2026</time>
+        <h2>Hoy: los programadores siguen siendo clave</h2>
+        <p>A pesar de las mejoras en IA, las decisiones de arquitectura, la seguridad y la ética continúan siendo responsabilidad humana. El mensaje de desaparición queda como una exageración usada para impulsar expectativas de mercado.</p>
+        <div class="quote">
+          <strong>Conclusión general</strong>
+          "La IA aumenta capacidades, pero no reemplaza la creatividad, el juicio ni la responsabilidad de los equipos de desarrollo." 
+        </div>
+      </article>
+    </section>
+
+    <section class="conclusion">
+      <h2>¿Por qué se equivocaron?</h2>
+      <p>Muchas predicciones alarmistas se originaron como mensajes de marketing o buscaban atraer inversión para empresas de IA. Convertir la promesa en ventas fue más atractivo que explicar que la adopción tecnológica es gradual y requiere talento humano.</p>
+      <p>En el día a día, los programadores que trabajan con IA están demostrando que la tecnología es un multiplicador de productividad y no un reemplazo. Las empresas que aprovechan esa colaboración obtienen mejores resultados que las que usan el miedo como estrategia.</p>
+    </section>
+
+    <footer>
+      <p>Una página ilustrativa para comprender cómo el hype de la IA evolucionó y por qué los desarrolladores siguen siendo clave.</p>
+    </footer>
+  </div>
+</body>
+</html>
