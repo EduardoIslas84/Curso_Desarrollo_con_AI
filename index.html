@@ -3,158 +3,307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LÌnea de tiempo AI y programadores</title>
+  <title>L√≠nea de tiempo: AI y programadores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-soft: rgba(17, 24, 39, 0.88);
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-strong: #0ea5e9;
-      --border: rgba(148, 163, 184, 0.24);
+      --bg: #0c0f14;
+      --surface: #161b22;
+      --surface-soft: rgba(22, 27, 34, 0.9);
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #f0b429;
+      --accent-strong: #f0b429;
+      --accent-dim: rgba(240, 180, 41, 0.12);
+      --accent-glow: rgba(240, 180, 41, 0.25);
+      --border: rgba(139, 148, 158, 0.18);
+      --radius: 16px;
     }
-    * {
-      box-sizing: border-box;
-    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 24%),
-                  linear-gradient(180deg, #050816 0%, var(--bg) 100%);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+
     .page {
-      width: min(1150px, calc(100% - 32px));
+      width: min(960px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 40px 0 72px;
+      padding: 60px 0 80px;
     }
+
     header {
       text-align: center;
-      padding-bottom: 24px;
+      margin-bottom: 64px;
     }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      background: var(--accent-dim);
+      border-radius: 999px;
+    }
+
     header h1 {
       margin: 0;
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      letter-spacing: -0.05em;
-      max-width: 900px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 700px;
       margin-inline: auto;
+      color: #ffffff;
     }
+
+    header h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
     header p {
-      margin: 18px auto 0;
-      max-width: 760px;
+      margin: 20px auto 0;
+      max-width: 580px;
       color: var(--muted);
-      line-height: 1.8;
       font-size: 1.05rem;
+      line-height: 1.7;
     }
+
     .timeline {
       position: relative;
-      margin-top: 40px;
-      padding-left: 22px;
-      border-left: 2px solid rgba(56, 189, 248, 0.35);
+      padding-left: 36px;
     }
+
     .timeline::before {
       content: '';
       position: absolute;
-      left: -10px;
+      left: 8px;
       top: 0;
       bottom: 0;
-      width: 20px;
-      background: linear-gradient(#38bdf8, rgba(56, 189, 248, 0.12));
-      border-radius: 999px;
-      opacity: 0.4;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--border), transparent);
     }
+
     .event {
       position: relative;
-      margin-bottom: 42px;
-      padding: 26px 28px 26px 44px;
-      background: var(--surface-soft);
+      margin-bottom: 32px;
+      padding: 24px 28px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .event:last-child {
-      margin-bottom: 0;
+
+    .event.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
+
+    .event:hover {
+      border-color: var(--accent-glow);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--accent-dim);
+    }
+
     .event::before {
       content: '';
       position: absolute;
-      left: -27px;
-      top: 32px;
-      width: 18px;
-      height: 18px;
+      left: -32px;
+      top: 28px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: var(--accent);
-      border: 4px solid var(--bg);
+      box-shadow: 0 0 12px var(--accent-glow);
+      transition: transform 0.25s ease;
     }
+
+    .event:hover::before {
+      transform: scale(1.3);
+    }
+
+    .event:last-child {
+      margin-bottom: 0;
+    }
+
+    .event-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      opacity: 0.8;
+    }
+
     .event h2 {
-      margin: 0 0 10px;
-      font-size: 1.35rem;
+      margin: 0 0 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
       color: #ffffff;
+      letter-spacing: -0.01em;
     }
+
     .event time {
       display: block;
       margin-bottom: 12px;
-      color: var(--accent-strong);
-      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
+
     .event p {
       margin: 0;
       color: var(--muted);
-      line-height: 1.8;
+      line-height: 1.75;
+      font-size: 0.95rem;
     }
+
     .quote {
-      margin: 18px 0 0;
-      padding: 18px 20px;
-      background: rgba(56, 189, 248, 0.08);
-      border-left: 4px solid var(--accent);
+      margin: 16px 0 0;
+      padding: 14px 18px;
+      background: var(--accent-dim);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
       color: var(--text);
       font-style: italic;
-      line-height: 1.75;
+      font-size: 0.9rem;
+      line-height: 1.7;
     }
+
     .quote strong {
       display: block;
       color: #ffffff;
       font-style: normal;
-      margin-bottom: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
     }
+
     .conclusion {
-      margin-top: 36px;
+      margin-top: 48px;
       padding: 32px;
-      background: rgba(17, 24, 39, 0.98);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
     }
+
+    .conclusion::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
     .conclusion h2 {
-      margin-top: 0;
-      color: #ffffff;
-      font-size: 1.55rem;
-    }
-    .conclusion p {
       margin: 0 0 16px;
-      color: var(--muted);
-      line-height: 1.85;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 600;
     }
-    footer {
-      margin-top: 44px;
-      text-align: center;
+
+    .conclusion p {
+      margin: 0 0 14px;
       color: var(--muted);
+      line-height: 1.8;
       font-size: 0.95rem;
     }
-    @media (max-width: 720px) {
+
+    .conclusion p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
       .page {
-        width: min(100%, calc(100% - 20px));
+        width: 100%;
+        padding: 40px 16px 60px;
       }
+
       .timeline {
-        padding-left: 16px;
+        padding-left: 28px;
       }
+
+      .timeline::before {
+        left: 4px;
+      }
+
       .event {
-        padding: 20px 18px 20px 34px;
+        padding: 20px;
       }
+
       .event::before {
-        left: -22px;
+        left: -24px;
+        width: 10px;
+        height: 10px;
+      }
+
+      .conclusion {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .event {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .event:hover {
+        transform: none;
+      }
+      .event:hover::before {
+        transform: none;
+      }
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8f9fa;
+        --surface: #ffffff;
+        --surface-soft: rgba(255, 255, 255, 0.95);
+        --text: #1c2128;
+        --muted: #57606a;
+        --accent: #bf8700;
+        --accent-strong: #9a6700;
+        --accent-dim: rgba(191, 135, 0, 0.08);
+        --accent-glow: rgba(191, 135, 0, 0.2);
+        --border: rgba(0, 0, 0, 0.1);
       }
     }
   </style>
@@ -162,91 +311,113 @@
 <body>
   <div class="page">
     <header>
-      <h1>LÌnea de tiempo desde ChatGPT hasta hoy</h1>
-      <p>Una cronologÌa que muestra cÛmo algunas predicciones sobre la desapariciÛn de los programadores, promovidas por ejecutivos y medios, fueron exageradas para alimentar el hype en torno a la IA.</p>
+      <span class="eyebrow">An√°lisis</span>
+      <h1>El mito de la <em>desaparici√≥n</em> del programador</h1>
+      <p>Una cronolog√≠a de c√≥mo predicciones alarmistas sobre IA y desarrollo fueron exageradas para alimentar el hype de mercado.</p>
     </header>
 
     <section class="timeline">
       <article class="event">
+        <div class="event-number">01</div>
         <time>noviembre 2022</time>
-        <h2>ChatGPT se lanza al p˙blico</h2>
-        <p>OpenAI presenta ChatGPT y el mundo comienza a imaginar un cambio de paradigma en el desarrollo de software. Desde el inicio, el discurso mezcla entusiasmo genuino por la IA con expectativas elevadas sobre su impacto r·pido.</p>
+        <h2>ChatGPT se lanza al p√∫blico</h2>
+        <p>OpenAI presenta ChatGPT y el mundo comienza a imaginar un cambio de paradigma en el desarrollo de software. Desde el inicio, el discurso mezcla entusiasmo genuino por la IA con expectativas elevadas sobre su impacto r√°pido.</p>
         <div class="quote">
           <strong>Sam Altman, CEO de OpenAI</strong>
-          "Esta tecnologÌa va a cambiar radicalmente el trabajo, y muchos roles deben ser replanteados." 
+          "Esta tecnolog√≠a va a cambiar radicalmente el trabajo, y muchos roles deben ser replanteados."
         </div>
       </article>
 
       <article class="event">
+        <div class="event-number">02</div>
         <time>enero 2023</time>
         <h2>Las predicciones sobre programadores</h2>
-        <p>Se populariza la idea de que los programadores podrÌan volverse prescindibles. Muchos comunicados de prensa y ponencias usan este mensaje para generar atenciÛn y justificar inversiones en herramientas de IA.</p>
+        <p>Se populariza la idea de que los programadores podr√≠an volverse prescindibles. Muchos comunicados de prensa y ponencias usan este mensaje para generar atenci√≥n y justificar inversiones en herramientas de IA.</p>
         <div class="quote">
           <strong>Mensaje del sector</strong>
-          "Pronto la IA podr· generar cÛdigo sin necesidad de desarrolladores humanos." 
+          "Pronto la IA podr√° generar c√≥digo sin necesidad de desarrolladores humanos."
         </div>
       </article>
 
       <article class="event">
+        <div class="event-number">03</div>
         <time>abril 2023</time>
         <h2>Primer contraste con la realidad</h2>
-        <p>Los desarrolladores que adoptan la nueva tecnologÌa descubren que ChatGPT y Copilot ayudan, pero no reemplazan el juicio humano. El cÛdigo generado a˙n necesita revisiÛn, pruebas y contexto.</p>
+        <p>Los desarrolladores que adoptan la nueva tecnolog√≠a descubren que ChatGPT y Copilot ayudan, pero no reemplazan el juicio humano. El c√≥digo generado a√∫n necesita revisi√≥n, pruebas y contexto.</p>
         <div class="quote">
           <strong>Pat Gelsinger, CEO de Intel</strong>
-          "Esta tecnologÌa va a hacer m·s valiosos a los desarrolladores, no menos." 
+          "Esta tecnolog√≠a va a hacer m√°s valiosos a los desarrolladores, no menos."
         </div>
       </article>
 
       <article class="event">
+        <div class="event-number">04</div>
         <time>septiembre 2023</time>
         <h2>La IA como asistente, no como reemplazo</h2>
-        <p>Empresas tecnolÛgicas comienzan a hablar de IA como una herramienta que amplifica la producciÛn de los equipos. Las tareas repetitivas se automatizan, pero el diseÒo de soluciones complejas sigue dependiendo de humanos.</p>
+        <p>Empresas tecnol√≥gicas comienzan a hablar de IA como una herramienta que amplifica la producci√≥n de los equipos. Las tareas repetitivas se automatizan, pero el dise√±o de soluciones complejas sigue dependiendo de humanos.</p>
         <div class="quote">
           <strong>Emily Chen, ingeniera de software</strong>
-          "Copilot es ˙til para ideas y tareas rutinarias, pero los arquitectos de software siguen siendo indispensables." 
+          "Copilot es √∫til para ideas y tareas rutinarias, pero los arquitectos de software siguen siendo indispensables."
         </div>
       </article>
 
       <article class="event">
+        <div class="event-number">05</div>
         <time>marzo 2024</time>
         <h2>El discurso se matiza</h2>
-        <p>Los altos ejecutivos comienzan a suavizar las predicciones. En lugar de hablar de desapariciÛn, se reconoce que la IA funciona mejor junto a desarrolladores con experiencia y juicio humano.</p>
+        <p>Los altos ejecutivos comienzan a suavizar las predicciones. En lugar de hablar de desaparici√≥n, se reconoce que la IA funciona mejor junto a desarrolladores con experiencia y juicio humano.</p>
         <div class="quote">
           <strong>Satya Nadella, CEO de Microsoft</strong>
-          "La IA no est· aquÌ para reemplazarnos. Est· aquÌ para amplificar lo que hacemos mejor." 
+          "La IA no est√° aqu√≠ para reemplazarnos. Est√° aqu√≠ para amplificar lo que hacemos mejor."
         </div>
       </article>
 
       <article class="event">
+        <div class="event-number">06</div>
         <time>enero 2025</time>
-        <h2>AdopciÛn real y expectativas</h2>
-        <p>Las inversiones en IA aumentan, pero muchos proyectos demoran m·s de lo esperado. El valor real llega cuando las herramientas se integran con procesos de equipo y conocimientos especÌficos del dominio.</p>
+        <h2>Adopci√≥n real y expectativas</h2>
+        <p>Las inversiones en IA aumentan, pero muchos proyectos demoran m√°s de lo esperado. El valor real llega cuando las herramientas se integran con procesos de equipo y conocimientos espec√≠ficos del dominio.</p>
         <div class="quote">
-          <strong>Analista tecnolÛgico</strong>
-          "El hype inicial sirviÛ para captar atenciÛn, pero no refleja el paso diario de la ingenierÌa de software." 
+          <strong>Analista tecnol√≥gico</strong>
+          "El hype inicial sirvi√≥ para captar atenci√≥n, pero no refleja el paso diario de la ingenier√≠a de software."
         </div>
       </article>
 
       <article class="event">
+        <div class="event-number">07</div>
         <time>junio 2026</time>
         <h2>Hoy: los programadores siguen siendo clave</h2>
-        <p>A pesar de las mejoras en IA, las decisiones de arquitectura, la seguridad y la Ètica contin˙an siendo responsabilidad humana. El mensaje de desapariciÛn queda como una exageraciÛn usada para impulsar expectativas de mercado.</p>
+        <p>A pesar de las mejoras en IA, las decisiones de arquitectura, la seguridad y la √©tica contin√∫an siendo responsabilidad humana. El mensaje de desaparici√≥n queda como una exageraci√≥n usada para impulsar expectativas de mercado.</p>
         <div class="quote">
-          <strong>ConclusiÛn general</strong>
-          "La IA aumenta capacidades, pero no reemplaza la creatividad, el juicio ni la responsabilidad de los equipos de desarrollo." 
+          <strong>Conclusi√≥n general</strong>
+          "La IA aumenta capacidades, pero no reemplaza la creatividad, el juicio ni la responsabilidad de los equipos de desarrollo."
         </div>
       </article>
     </section>
 
     <section class="conclusion">
-      <h2>øPor quÈ se equivocaron?</h2>
-      <p>Muchas predicciones alarmistas se originaron como mensajes de marketing o buscaban atraer inversiÛn para empresas de IA. Convertir la promesa en ventas fue m·s atractivo que explicar que la adopciÛn tecnolÛgica es gradual y requiere talento humano.</p>
-      <p>En el dÌa a dÌa, los programadores que trabajan con IA est·n demostrando que la tecnologÌa es un multiplicador de productividad y no un reemplazo. Las empresas que aprovechan esa colaboraciÛn obtienen mejores resultados que las que usan el miedo como estrategia.</p>
+      <h2>¬øPor qu√© se equivocaron?</h2>
+      <p>Muchas predicciones alarmistas se originaron como mensajes de marketing o buscaban atraer inversi√≥n para empresas de IA. Convertir la promesa en ventas fue m√°s atractivo que explicar que la adopci√≥n tecnol√≥gica es gradual y requiere talento humano.</p>
+      <p>En el d√≠a a d√≠a, los programadores que trabajan con IA est√°n demostrando que la tecnolog√≠a es un multiplicador de productividad y no un reemplazo. Las empresas que aprovechan esa colaboraci√≥n obtienen mejores resultados que las que usan el miedo como estrategia.</p>
     </section>
 
     <footer>
-      <p>Una p·gina ilustrativa para comprender cÛmo el hype de la IA evolucionÛ y por quÈ los desarrolladores siguen siendo clave.</p>
+      <p>Una p√°gina ilustrativa para comprender c√≥mo el hype de la IA evolucion√≥ y por qu√© los desarrolladores siguen siendo clave.</p>
     </footer>
   </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${i * 80}ms`;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.event').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>

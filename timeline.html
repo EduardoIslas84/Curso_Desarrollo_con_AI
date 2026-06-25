@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Línea de Tiempo: Predicciones de IA vs Realidad</title>
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --surface: #111827;
+      --surface-soft: rgba(17, 24, 39, 0.9);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --red: #ef4444;
+      --green: #22c55e;
+      --border: rgba(148, 163, 184, 0.2);
+      --glow: rgba(56, 189, 248, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, rgba(56, 189, 248, 0.08), transparent 50%),
+                  linear-gradient(180deg, #050810 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .page {
+      width: min(1000px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 48px 0 80px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    header .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 800px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), rgba(56, 189, 248, 0.1));
+    }
+
+    /* Event */
+    .event {
+      position: relative;
+      margin-bottom: 40px;
+      padding: 28px 32px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .event:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    .event::before {
+      content: '';
+      position: absolute;
+      left: -29px;
+      top: 34px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 12px var(--glow);
+    }
+    .event:last-child { margin-bottom: 0; }
+
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .event time {
+      font-weight: 700;
+      color: var(--accent-strong);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .event h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .event p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .event p:last-child { margin-bottom: 0; }
+
+    /* Quote */
+    .quote {
+      position: relative;
+      padding: 20px 24px;
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      margin-top: 16px;
+    }
+    .quote::before {
+      content: '\201C';
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      font-size: 2.5rem;
+      color: var(--accent);
+      opacity: 0.3;
+      line-height: 1;
+    }
+    .quote blockquote {
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.75;
+      padding-left: 20px;
+      margin: 0;
+    }
+    .quote cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* Verdict */
+    .verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 14px;
+    }
+    .verdict.wrong {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--red);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .verdict.partial {
+      background: rgba(234, 179, 8, 0.12);
+      color: #eab308;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+    .verdict.correct {
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    /* Conclusion */
+    .conclusion {
+      margin-top: 56px;
+      padding: 40px 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .conclusion::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--accent), var(--green));
+    }
+    .conclusion h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .conclusion p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+    .conclusion p:last-child { margin-bottom: 0; }
+    .conclusion strong { color: var(--text); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .stat {
+      text-align: center;
+      padding: 20px 16px;
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .stat .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .stat .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .page { padding: 32px 0 60px; }
+      .timeline { padding-left: 24px; }
+      .event { padding: 22px 20px; }
+      .event::before { left: -21px; width: 12px; height: 12px; }
+      .quote { padding: 16px 18px; }
+      .conclusion { padding: 28px 24px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="badge">2022 — 2026</div>
+      <h1>Cómo los CEOs de Tech predijeron el fin de los programadores</h1>
+      <p>Una crónica de las predicciones alarmistas sobre la desaparición de los desarrolladores, y por qué la realidad demostró que eran exageraciones para alimentar el hype market.</p>
+    </header>
+
+    <section class="timeline">
+
+      <article class="event">
+        <div class="event-meta">
+          <time>Noviembre 2022</time>
+        </div>
+        <h2>ChatGPT se lanza al público</h2>
+        <p>OpenAI lanza ChatGPT y el mundo tech entra en euforia. En menos de dos meses alcanza 100 millones de usuarios. Los medios y ejecutivos comienzan a especular con el fin de la programación tal como la conocemos.</p>
+        <div class="quote">
+          <blockquote>Jobs are definitely going to go away, full stop.</blockquote>
+          <cite>Sam Altman, CEO de OpenAI — The Atlantic, Septiembre 2023</cite>
+        </div>
+        <div class="verdict wrong">Predicción equivocada</div>
+      </article>
+
+      <article class="event">
+        <div class="event-meta">
+          <time>Marzo 2023</time>
+        </div>
+        <h2>Goldman Sachs advierte: 300 millones de empleos en riesgo</h2>
+        <p>El banco de inversión publica un informe que sacude al mercado laboral global. Su predicción: la IA generativa podría reemplazar el 25% de los empleos actuales. El informe se vuelve viral y alimenta el pánico entre desarrolladores.</p>
+        <div class="quote">
+          <blockquote>Generative AI could replace up to 25% of current employment, or some 300 million full-time jobs globally.</blockquote>
+          <cite>Goldman Sachs — Informe sobre IA y mercado laboral, Marzo 2023</cite>
+        </div>
+        <div class="verdict wrong">Predicción exagerada</div>
+      </article>
+
+      <article class="event">
+        <div class="event-meta">
+          <time>2023</time>
+        </div>
+        <h2>Elon Musk: "La IA reemplazará todos los empleos"</h2>
+        <p>Musk, propietario de xAI y Tesla, no duda en declarar públicamente que la inteligencia artificial eliminará todos los trabajos. Sus declaraciones en X (antes Twitter) generan titulares en todo el mundo y amplifican el miedo.</p>
+        <div class="quote">
+          <blockquote>AI and robots will replace all jobs. Working will be optional, like growing your own vegetables, instead of buying them from the store.</blockquote>
+          <cite>Elon Musk, CEO de Tesla/xAI — Publicación en X, 2023</cite>
+        </div>
+        <div class="verdict wrong">Predicción equivocada</div>
+      </article>
+
+      <article class="event">
+        <div class="event-meta">
+          <time>Junio 2024</time>
+        </div>
+        <h2>Bill Gates dice basta al pánico</h2>
+        <p>En una entrevista con el fundador de Zerodha, Nikhil Kamath, Gates se convierte en una de las primeras voces autorizadas en contradecir la narrativa dominante. Califica los temores como "alarmistas" y defiende la importancia continua de los ingenieros de software.</p>
+        <div class="quote">
+          <blockquote>We still need those software engineers as we are not going to stop needing them.</blockquote>
+          <cite>Bill Gates, cofundador de Microsoft — Podcast "People by WTF", Junio 2024</cite>
+        </div>
+        <div class="verdict correct">Visión acertada</div>
+      </article>
+
+      <article class="event">
+        <div class="event-meta">
+          <time>Septiembre 2024</time>
+        </div>
+        <h2>Sundar Pichai en Carnegie Mellon: la voz de la prudencia</h2>
+        <p>El CEO de Google y Alphabet habla en la universidad y ofrece una perspectiva más matizada. Revela que el 30% del código en Google ya usa asistencia de IA, pero enfatiza que la herramienta mejora a los programadores, no los reemplaza.</p>
+        <div class="quote">
+          <blockquote>The most likely scenario is it will help people. It'll both help existing programmers do their jobs, where most of their energy and time is going into higher aspects of the task.</blockquote>
+          <cite>Sundar Pichai, CEO de Google — Carnegie Mellon University, Septiembre 2024</cite>
+        </div>
+        <div class="verdict correct">Visión acertada</div>
+      </article>
+
+      <article class="event">
+        <div class="event-meta">
+          <time>Mayo 2025</time>
+        </div>
+        <h2>Marc Andreessen: "Todo trabajo será reemplazado... menos el mío"</h2>
+        <p>El influyente venture capitalist de a16z declara en su podcast que la IA reemplazará prácticamente todos los empleos, con una excepción curiosamente conveniente: el de los inversionistas de riesgo, que dependen de "intangibles" como el gusto y las relaciones humanas.</p>
+        <div class="quote">
+          <blockquote>When the AIs are doing everything else, venture capital may be one of the last remaining fields that people are still doing.</blockquote>
+          <cite>Marc Andreessen, cofundador de a16z — The A16Z Show, Mayo 2025</cite>
+        </div>
+        <div class="verdict wrong">Sesgo evidente</div>
+      </article>
+
+      <article class="event">
+        <div class="event-meta">
+          <time>Febrero 2026</time>
+        </div>
+        <h2>Elon Musk predice el fin de la programación para fin de año</h2>
+        <p>En una conferencia, Musk declara que la programación tradicional dejará de existir antes de que termine 2026. Dice que la IA generará binarios directamente desde instrucciones en lenguaje natural, eliminando la necesidad de código humano.</p>
+        <div class="quote">
+          <blockquote>I think things will move maybe even by the end of this year to where you don't even bother doing coding. The AI just creates the binary directly.</blockquote>
+          <cite>Elon Musk, CEO de Tesla/xAI — Conferencia, Febrero 2026</cite>
+        </div>
+        <div class="verdict wrong">Predicción no cumplida</div>
+      </article>
+
+      <article class="event">
+        <div class="event-meta">
+          <time>Marzo 2026</time>
+        </div>
+        <h2>Sam Altman agradece a los desarrolladores... ¿despedida?</h2>
+        <p>Altman publica en X un mensaje emotivo agradeciendo a los programadores que construyeron el mundo digital "carácter por carácter". Muchos lo interpretan como un adiós anticipado. La comunidad de desarrolladores responde con escepticismo.</p>
+        <div class="quote">
+          <blockquote>I have so much gratitude to people who wrote extremely complex software character by character. It already feels difficult to remember how much effort it really took. Thank you for getting us to this point.</blockquote>
+          <cite>Sam Altman, CEO de OpenAI — Publicación en X, Marzo 2026</cite>
+        </div>
+        <div class="verdict partial">Discurso ambiguo</div>
+      </article>
+
+      <article class="event">
+        <div class="event-meta">
+          <time>Junio 2026</time>
+        </div>
+        <h2>La realidad: los programadores siguen siendo clave</h2>
+        <p>Casi cuatro años después del lanzamiento de ChatGPT, los desarrolladores no solo siguen employed — son más productivos que nunca. GitHub Copilot reporta aumentos de productividad del 55%. Las empresas contratan más ingenieros, no menos. La IA demostró ser un multiplicador, no un reemplazo.</p>
+        <div class="quote">
+          <blockquote>Leading edge programmers are like 20x more productive than they were a year ago. It's the most dramatic increase in programmer productivity in history.</blockquote>
+          <cite>Marc Andreessen — The A16Z Show, Mayo 2026</cite>
+        </div>
+        <div class="verdict correct">Realidad verificada</div>
+      </article>
+
+    </section>
+
+    <section class="conclusion">
+      <h2>¿Por qué se equivocaron?</h2>
+      <p>Las predicciones alarmistas no nacieron del análisis técnico, sino de <strong>intereses comerciales</strong>. Los CEOs de empresas de IA necesitaban narrativas disruptivas para atraer inversión, elevar valoraciones y posicionar sus productos como revolucionarios.</p>
+      <p>La realidad demostró que la IA es una <strong>herramienta poderosa pero no un reemplazo</strong>. Los desarrolladores que adoptaron Copilot, Cursor y otras herramientas de IA se volvieron más productivos, pero siguen siendo indispensables para la arquitectura, la toma de decisiones, la seguridad y la ética del software.</p>
+      <p>Como señaló Bill Gates: la programación requiere <strong>intuición, creatividad y juicio</strong> — cualidades que la IA puede amplificar pero no replicar. El miedo fue real; la amenaza, no.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="number">55%</span>
+          <span class="label">Más productividad con IA (GitHub)</span>
+        </div>
+        <div class="stat">
+          <span class="number">30%</span>
+          <span class="label">Del código en Google usa IA</span>
+        </div>
+        <div class="stat">
+          <span class="number">0</span>
+          <span class="label">Programadores reemplazados masivamente</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Página generada en Junio 2026 · Citas verificadas de fuentes públicas</p>
+    </footer>
+  </div>
+</body>
+</html>
